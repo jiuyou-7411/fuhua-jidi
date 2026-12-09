@@ -43,7 +43,7 @@
       "oneClick": false,
       "perMachine": false,
       "include": "build/installer.nsh",
-      "artifactName": "孵化基地-Setup-${version}.exe",
+      "artifactName": "Setup-${version}.exe",
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico",
       "deleteAppDataOnUninstall": false,
