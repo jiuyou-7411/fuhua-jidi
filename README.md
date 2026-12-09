@@ -49,7 +49,7 @@
 
 ## 安装
 
-1. 打开 [Releases](https://github.com/jiuyou-7411/fuhua-jidi/releases/latest)，下载 `孵化基地-Setup-1.1.17.exe`。
+1. 打开 [Releases](https://github.com/jiuyou-7411/fuhua-jidi/releases/latest)，下载 `Setup-1.1.17.exe`。
 2. 双击安装，可自选安装目录，勾选「创建桌面快捷方式」。
 3. 安装器未做代码签名，Windows 首次运行可能提示 SmartScreen：点「更多信息」→「仍要运行」。
 
