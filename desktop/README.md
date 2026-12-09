@@ -30,7 +30,7 @@ npm run dist
 
 | 文件 | 用途 |
 |---|---|
-| `孵化基地-Setup-1.1.17.exe` | Windows 安装包（NSIS，当前用户安装，可选目录） |
+| `Setup-1.1.17.exe` | Windows 安装包（NSIS，当前用户安装，可选目录） |
 
 双击安装包即可安装；未签名程序首次运行可能被 SmartScreen 提示“更多信息 → 仍要运行”。
 
