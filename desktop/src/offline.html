@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+  <title>连接失败 · 孵化基地</title>
+  <style>
+    :root { --red: #ff2442; --ink: #17181a; --muted: #6b7078; --line: #e6e7ea; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      display: grid;
+      place-items: center;
+      background: #fff;
+      color: var(--ink);
+      font: 14px/1.6 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    .card { width: min(460px, calc(100vw - 48px)); text-align: center; }
+    .logo { width: 56px; height: 56px; border-radius: 14px; background: #f6f7f8; }
+    h1 { margin: 18px 0 6px; font-size: 20px; }
+    p { margin: 0; color: var(--muted); font-size: 13px; }
+    .detail {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fafbfb;
+      color: #4a4e55;
+      font: 12px/1.5 Consolas, "Courier New", monospace;
+      word-break: break-all;
+    }
+    .actions { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
+    button {
+      height: 38px;
+      padding: 0 20px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #f6f7f8; }
+    button.primary { background: var(--red); border-color: var(--red); color: #fff; }
+    button.primary:hover { background: #e01b36; border-color: #e01b36; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="icon.png" alt="">
+    <h1>暂时连不上孵化基地</h1>
+    <p>检查网络或代理后重试。已经打开过的页面会由离线缓存继续提供。</p>
+    <div class="detail" id="detail">正在读取错误信息…</div>
+    <div class="actions">
+      <button class="primary" id="retry" type="button">重新连接</button>
+      <button id="browser" type="button">在浏览器中打开</button>
+    </div>
+  </main>
+  <script src="offline.js"></script>
+</body>
+</html>

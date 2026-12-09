@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+  <title>孵化基地设置</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <img class="logo" src="icon.png" alt="">
+      <div>
+        <h1>孵化基地设置</h1>
+        <p class="sub">孵化基地 <span id="version">v—</span></p>
+      </div>
+    </header>
+
+    <div class="form">
+      <section class="card" id="mcpCard">
+        <div class="card-head">
+          <h2>AI 智能体接入</h2>
+          <span class="tag" id="mcpTag">检测中…</span>
+        </div>
+        <p class="hint">点一下就把孵化基地的姿势图库接到 AI 客户端，全程不用命令行。接完后必须<b>完全退出</b>该客户端，再重新打开新会话。</p>
+        <ul class="clients" id="mcpClients"></ul>
+        <div class="actions">
+          <button class="btn" id="mcpRefresh" type="button">重新检测</button>
+          <button class="btn" id="mcpCopy" type="button">复制配置片段</button>
+        </div>
+        <details class="snippet" id="mcpSnippetBox" hidden>
+          <summary>手动配置片段（给高级用户）</summary>
+          <pre id="mcpSnippet"></pre>
+        </details>
+        <p class="error" id="mcpError" role="alert"></p>
+      </section>
+
+      <section class="card" id="sourceCard">
+        <div class="card-head">
+          <h2>官方源码更新</h2>
+          <span class="tag" id="sourceTag">v—</span>
+        </div>
+        <p class="hint">直接跟随 GitHub 官方 Release 更新前端源码，不需要重新安装程序。浅色状态表示已是最新。</p>
+        <div class="status" id="sourceStatus" data-tone="idle">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="sourceStatusText">尚未检查</span>
+          <span class="percent" id="sourcePercent"></span>
+        </div>
+        <p class="source" id="sourceMeta"></p>
+        <div class="actions">
+          <button class="btn primary" id="sourceCheck" type="button">检查官方更新</button>
+          <button class="btn" id="sourceApply" type="button" hidden>立即更新</button>
+          <button class="btn" id="sourceRestart" type="button" hidden>重启生效</button>
+          <button class="btn" id="sourceReset" type="button" hidden>恢复内置版本</button>
+        </div>
+        <label class="check">
+          <input id="autoSource" type="checkbox">
+          <span>启动时自动检查官方源码</span>
+        </label>
+        <p class="error" id="error" role="alert"></p>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <button class="link" id="logs" type="button">打开日志目录</button>
+      <span class="sep">·</span>
+      <button class="link" id="docs" type="button">源码更新说明</button>
+      <span class="path" id="dataDir"></span>
+    </footer>
+  </main>
+  <script src="settings.js"></script>
+</body>
+</html>

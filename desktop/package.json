@@ -1,0 +1,54 @@
+{
+  "name": "posewear-desktop",
+  "productName": "孵化基地",
+  "version": "1.1.17",
+  "private": true,
+  "description": "孵化基地桌面客户端（Electron），支持官方源码更新",
+  "author": "孵化基地",
+  "license": "MIT",
+  "main": "src/main.js",
+  "scripts": {
+    "test": "node --test test/preview-server.test.js test/site-update.test.js test/customize-site.test.js test/mcp-setup.test.js",
+    "prepare:site": "node scripts/prepare-site.mjs",
+    "start": "electron .",
+    "dist": "npm run prepare:site && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0",
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1"
+  },
+  "build": {
+    "appId": "com.posewear.client",
+    "productName": "孵化基地",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "vendor/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "vendor/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "include": "build/installer.nsh",
+      "artifactName": "孵化基地-Setup-${version}.exe",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
+
